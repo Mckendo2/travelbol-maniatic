@@ -17,6 +17,18 @@ const TikTokIcon = ({ fontSize }) => (
   </svg>
 );
 
+// Icono personalizado de TripAdvisor
+const TripAdvisorIcon = ({ fontSize }) => (
+  <svg 
+    width={fontSize === 'small' ? '20' : '24'} 
+    height={fontSize === 'small' ? '20' : '24'} 
+    viewBox="0 0 24 24" 
+    fill="currentColor"
+  >
+    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-5-9a3 3 0 1 1 3 3 3 3 0 0 1-3-3zm10 0a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/>
+  </svg>
+);
+
 const Footer = () => {
   const socialLinks = [
     { 
@@ -33,6 +45,11 @@ const Footer = () => {
       name: 'TikTok', 
       icon: TikTokIcon, 
       url: CONTACT_CONFIG.social.tiktok 
+    },
+    { 
+      name: 'TripAdvisor', 
+      icon: TripAdvisorIcon, 
+      url: CONTACT_CONFIG.social.tripadvisor 
     }
   ];
 

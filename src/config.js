@@ -12,6 +12,7 @@ export const CONTACT_CONFIG = {
   social: {
     facebook: 'https://www.facebook.com/share/1E1Gdz81d1/',
     instagram: 'https://www.instagram.com/travelbol_maniatic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
-    tiktok: 'https://www.tiktok.com/@travelbolmaniatic'
+    tiktok: 'https://www.tiktok.com/@travelbolmaniatic',
+    tripadvisor: 'https://www.tripadvisor.es/UserReviewEdit-g294072-d11748136-Death_Road_Maniatic_Adventure-La_Paz_La_Paz_Department.html'
   }
 };

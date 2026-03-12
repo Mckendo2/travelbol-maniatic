@@ -70,7 +70,7 @@ const menuItems = [
     <Box sx={{ textAlign: 'center', pt: 2 }}>
       {/* Logo en móvil */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
-        <img src="/src/assets/logo.png" alt="MTB Logo" style={{ height: 70, marginRight: 8, objectFit: 'contain' }} />
+        <img src={logoImg} alt="MTB Logo" style={{ height: 70, marginRight: 8, objectFit: 'contain' }} />
       </Box>
       
       <List>
