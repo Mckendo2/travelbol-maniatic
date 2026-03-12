@@ -26,6 +26,8 @@ const StyledTab = styled(Tab)(({ theme }) => ({
   },
 }));
 
+import { CONTACT_CONFIG } from '../config';
+
 const PaqueteDetalle = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -45,8 +47,8 @@ const PaqueteDetalle = () => {
   ];
 
   const handleWhatsApp = () => {
-    const mensaje = `¡Hola MTB! 💚 Quiero añadir el paquete *"${paquete.nombre}"* a mi carrito de aventuras. ¿Podrían darme más detalles?`;
-    window.open(`https://wa.me/521234567890?text=${encodeURIComponent(mensaje)}`, '_blank');
+    const mensaje = CONTACT_CONFIG.whatsapp.messageTemplates.packageInquiry(paquete.nombre);
+    window.open(`https://wa.me/${CONTACT_CONFIG.whatsapp.fullNumber}?text=${encodeURIComponent(mensaje)}`, '_blank');
   };
 
   return (

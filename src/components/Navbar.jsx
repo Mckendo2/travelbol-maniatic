@@ -5,6 +5,8 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { CONTACT_CONFIG } from '../config';
+import logoImg from '../assets/logo.png';
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -21,7 +23,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const menuItems = [
+const menuItems = [
     { text: 'Inicio', path: '/' },
     { text: 'Paquetes', path: '/paquetes' },
     { text: 'Nosotros', path: '/#nosotros' },
@@ -126,7 +128,7 @@ const Navbar = () => {
               onClick={() => handleNavigation('/')}
             >
               <img 
-                src="/src/assets/logo.png" 
+                src={logoImg} 
                 alt="MTB Logo" 
                 style={{ 
                   height: 100, 

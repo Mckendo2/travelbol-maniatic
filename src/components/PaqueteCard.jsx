@@ -11,6 +11,8 @@ const BRAND_GREEN      = '#00FF00';
 const BRAND_GREEN_DARK = '#00CC00';
 const BRAND_BLACK      = '#0A0A0A';
 
+import { CONTACT_CONFIG } from '../config';
+
 /* Colores por categoría */
 const categoryColor = {
   Naturaleza: '#22C55E',
@@ -25,8 +27,8 @@ const PaqueteCard = ({ paquete, index }) => {
   const handleVerDetalles = () => navigate(`/paquete/${paquete.id}`);
 
   const handleWhatsApp = () => {
-    const msg = `¡Hola MTB! 💚 Quiero añadir el paquete *"${paquete.nombre}"* a mi carrito de aventuras. ¿Podrían darme más información?`;
-    window.open(`https://wa.me/59177777777?text=${encodeURIComponent(msg)}`, '_blank');
+    const msg = CONTACT_CONFIG.whatsapp.messageTemplates.packageInquiry(paquete.nombre);
+    window.open(`https://wa.me/${CONTACT_CONFIG.whatsapp.fullNumber}?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
   const catColor = categoryColor[paquete.categoria] || BRAND_GREEN;

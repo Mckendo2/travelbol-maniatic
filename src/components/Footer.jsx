@@ -1,5 +1,6 @@
 import { Box, Container, Grid, Typography, IconButton } from '@mui/material';
 import { Facebook, Instagram } from '@mui/icons-material';
+import { CONTACT_CONFIG } from '../config';
 
 const BRAND_GREEN = '#00FF00';
 const BRAND_BLACK = '#0A0A0A';
@@ -21,17 +22,17 @@ const Footer = () => {
     { 
       name: 'Facebook', 
       icon: Facebook, 
-      url: 'https://www.facebook.com/share/1E1Gdz81d1/' 
+      url: CONTACT_CONFIG.social.facebook 
     },
     { 
       name: 'Instagram', 
       icon: Instagram, 
-      url: 'https://www.instagram.com/travelbol_maniatic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==' 
+      url: CONTACT_CONFIG.social.instagram 
     },
     { 
       name: 'TikTok', 
       icon: TikTokIcon, 
-      url: 'https://www.tiktok.com/@travelbolmaniatic' 
+      url: CONTACT_CONFIG.social.tiktok 
     }
   ];
 

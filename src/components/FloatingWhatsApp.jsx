@@ -5,12 +5,14 @@ import {
 } from '@mui/material';
 import { WhatsApp, Close, Send } from '@mui/icons-material';
 
+import { CONTACT_CONFIG } from '../config';
+
 const FloatingWhatsApp = () => {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [showNotification, setShowNotification] = useState(true);
 
-  const phoneNumber = "521234567890"; // Tu número con código de país
+  const phoneNumber = CONTACT_CONFIG.whatsapp.fullNumber; // Tu número oficial
 
   const handleSendMessage = () => {
     const defaultMessage = "¡Hola! 👋 Me interesa información sobre los paquetes de viaje.";
@@ -51,7 +53,7 @@ const FloatingWhatsApp = () => {
                 <WhatsApp />
                 <Box>
                   <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                    ViajaYA
+                    MTB Adventure
                   </Typography>
                   <Typography variant="caption" sx={{ opacity: 0.9 }}>
                     En línea

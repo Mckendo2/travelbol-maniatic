@@ -2,12 +2,17 @@ import { Fab, Tooltip, Badge } from '@mui/material';
 import { WhatsApp } from '@mui/icons-material';
 import { useState } from 'react';
 
-const WhatsAppButton = ({ phoneNumber = "521234567890", message = "¡Hola! 👋 Quiero información sobre viajes" }) => {
+import { CONTACT_CONFIG } from '../config';
+
+const WhatsAppButton = ({ packageName }) => {
   const [hover, setHover] = useState(false);
 
   const handleClick = () => {
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    const message = packageName 
+      ? CONTACT_CONFIG.whatsapp.messageTemplates.packageInquiry(packageName)
+      : CONTACT_CONFIG.whatsapp.messageTemplates.general;
+    
+    window.open(`https://wa.me/${CONTACT_CONFIG.whatsapp.fullNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
