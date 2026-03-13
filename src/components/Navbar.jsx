@@ -5,7 +5,6 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { CONTACT_CONFIG } from '../config';
 import logoImg from '../assets/logo.png';
 
 const Navbar = () => {
@@ -26,6 +25,7 @@ const Navbar = () => {
 const menuItems = [
     { text: 'Inicio', path: '/' },
     { text: 'Paquetes', path: '/paquetes' },
+    { text: 'Biking', path: '/biking' },
     { text: 'Nosotros', path: '/#nosotros' },
     { text: 'Contacto', path: '/#contacto' }
   ];
@@ -108,7 +108,8 @@ const menuItems = [
         position="fixed" 
         elevation={scrolled ? 2 : 0}
         sx={{
-          backgroundColor: scrolled ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.3)',
+          top: 36, // Dejar espacio para el TopBar
+          backgroundColor: scrolled ? 'rgba(255,255,255,0.92)' : 'transparent',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',
           color: scrolled ? '#1E293B' : 'white',
@@ -140,28 +141,38 @@ const menuItems = [
 
             {/* Menú Desktop */}
             <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
-              {menuItems.map((item) => (
-                <Button
-                  key={item.text}
-                  color="inherit"
-                  onClick={() => handleNavigation(item.path)}
-                  sx={{
-                    fontWeight: location.pathname === item.path ? 600 : 400,
-                    borderBottom: location.pathname === item.path ? '2px solid' : 'none',
-                    borderBottomColor: scrolled ? '#0EA5E9' : 'white',
-                    borderRadius: 0,
-                    px: 2,
-                    py: 1,
-                    '&:hover': {
-                      backgroundColor: 'transparent',
-                      borderBottom: '2px solid',
-                      borderBottomColor: scrolled ? 'primary.main' : 'rgba(255,255,255,0.7)',
-                    }
-                  }}
-                >
-                  {item.text}
-                </Button>
-              ))}
+              {menuItems.map((item) => {
+                const isHome = location.pathname === '/';
+                const isHash = item.path.startsWith('/#');
+                // Lógica para determinar si el botón está activo
+                const isActive = isHash 
+                  ? false // No subrayamos los hash links por defecto para evitar que todos salgan activos
+                  : (isHome && item.path === '/') || (!isHome && location.pathname === item.path);
+
+                return (
+                  <Button
+                    key={item.text}
+                    color="inherit"
+                    onClick={() => handleNavigation(item.path)}
+                    sx={{
+                      fontWeight: isActive ? 600 : 400,
+                      borderBottom: isActive ? '2px solid' : 'none',
+                      borderBottomColor: scrolled ? '#0EA5E9' : 'white',
+                      borderRadius: 0,
+                      px: 2,
+                      py: 1,
+                      '&:hover': {
+                        backgroundColor: 'transparent',
+                        color: scrolled ? '#0EA5E9' : 'white',
+                        borderBottom: '2px solid',
+                        borderBottomColor: scrolled ? '#0EA5E9' : 'rgba(255,255,255,0.7)',
+                      }
+                    }}
+                  >
+                    {item.text}
+                  </Button>
+                );
+              })}
             </Box>
 
             {/* Botón menú hamburguesa (móvil) */}
@@ -200,10 +211,11 @@ const menuItems = [
         {drawer}
       </Drawer>
 
-      {/* Espaciador para compensar la AppBar fija */}
-      <Toolbar />
+      {/* Espaciador para compensar la AppBar fija - Solo en páginas internas sin Hero oscuro */}
+      {(location.pathname !== '/' && location.pathname !== '/biking') && <Box sx={{ height: 100 }} />}
     </>
   );
 };
 
 export default Navbar;
+ Navbar;

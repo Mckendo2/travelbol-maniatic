@@ -7,18 +7,18 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
-const BRAND_GREEN      = '#00FF00';
+const BRAND_GREEN = '#00FF00';
 const BRAND_GREEN_DARK = '#00CC00';
-const BRAND_BLACK      = '#0A0A0A';
+const BRAND_BLACK = '#0A0A0A';
 
 import { CONTACT_CONFIG } from '../config';
 
 /* Colores por categoría */
 const categoryColor = {
   Naturaleza: '#22C55E',
-  Aventura:   '#0EA5E9',
-  Cultural:   '#F59E0B',
-  Extremo:    '#EF4444',
+  Aventura: '#0EA5E9',
+  Cultural: '#F59E0B',
+  Extremo: '#EF4444',
 };
 
 const PaqueteCard = ({ paquete, index }) => {

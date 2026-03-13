@@ -1,12 +1,14 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Box } from '@mui/material';
+import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Inicio from './pages/Inicio';
 import Paquetes from './pages/Paquetes';
 import PaqueteDetalle from './pages/PaqueteDetalle';
-import FloatingWhatsApp from './components/FloatingWhatsApp'; // Cambiamos la importación
+import Biking from './pages/Biking';
+import FloatingWhatsApp from './components/FloatingWhatsApp'; 
 
 // Componente para resetear el scroll al cambiar de página
 const ScrollToTop = () => {
@@ -31,11 +33,13 @@ function App() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <ScrollToTop />
+      <TopBar />
       <Navbar />
       <Box component="main" sx={{ flexGrow: 1 }}>
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/paquetes" element={<Paquetes />} />
+          <Route path="/biking" element={<Biking />} />
           <Route path="/paquete/:id" element={<PaqueteDetalle />} />
 
 
