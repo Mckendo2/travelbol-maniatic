@@ -1,55 +1,36 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Box } from '@mui/material';
-import TopBar from './components/TopBar';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Inicio from './pages/Inicio';
-import Paquetes from './pages/Paquetes';
-import PaqueteDetalle from './pages/PaqueteDetalle';
-import Biking from './pages/Biking';
-import FloatingWhatsApp from './components/FloatingWhatsApp'; 
 
-// Componente para resetear el scroll al cambiar de página
-const ScrollToTop = () => {
-  const { pathname } = useLocation();
+// Hooks
+import { useScrollToTop } from './shared/hooks/useScrollToTop';
 
-  useEffect(() => {
-    // Si la ruta contiene un hash (como #nosotros), no forzamos el scroll al top 0 
-    // de inmediato para permitir que la lógica del Navbar funcione.
-    // Pero para rutas limpias (como /paquete/1), subimos al inicio.
-    if (!window.location.hash) {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname]);
+// Layouts
+import { DefaultLayout } from './layouts';
 
-  return null;
-};
+// Pages
+import Inicio from './features/home/pages/Inicio';
+import Paquetes from './features/packages/pages/Paquetes';
+import PaqueteDetalle from './features/packages/pages/PaqueteDetalle';
+import Biking from './features/biking/pages/Biking';
 
-
-
-
+/**
+ * App Component
+ * Main application component with routing
+ * Uses centralized context for state management
+ */
 function App() {
+  // Reset scroll position when route changes
+  useScrollToTop();
+
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <ScrollToTop />
-      <TopBar />
-      <Navbar />
-      <Box component="main" sx={{ flexGrow: 1 }}>
-        <Routes>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/paquetes" element={<Paquetes />} />
-          <Route path="/biking" element={<Biking />} />
-          <Route path="/paquete/:id" element={<PaqueteDetalle />} />
-
-
-        </Routes>
-      </Box>
-      <Footer />
-      
-      {/* Usamos nuestro componente personalizado en lugar del paquete externo */}
-      <FloatingWhatsApp />
-    </Box>
+    <DefaultLayout>
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/paquetes" element={<Paquetes />} />
+        <Route path="/biking" element={<Biking />} />
+        <Route path="/paquete/:id" element={<PaqueteDetalle />} />
+      </Routes>
+    </DefaultLayout>
   );
 }
 

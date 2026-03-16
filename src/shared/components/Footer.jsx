@@ -1,6 +1,6 @@
 import { Box, Container, Grid, Typography, IconButton } from '@mui/material';
 import { Facebook, Instagram } from '@mui/icons-material';
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../config.js';
 
 const BRAND_GREEN = '#00FF00';
 const BRAND_BLACK = '#0A0A0A';

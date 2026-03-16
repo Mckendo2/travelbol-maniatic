@@ -1,6 +1,6 @@
 import { Box, Container, IconButton } from '@mui/material';
 import { Facebook, Instagram } from '@mui/icons-material';
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../config.js';
 
 // Icono personalizado de TikTok
 const TikTokIcon = ({ fontSize }) => (

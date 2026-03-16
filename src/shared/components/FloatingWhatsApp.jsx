@@ -5,7 +5,7 @@ import {
 } from '@mui/material';
 import { WhatsApp, Close, Send } from '@mui/icons-material';
 
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../config.js';
 
 const FloatingWhatsApp = () => {
   const [open, setOpen] = useState(false);

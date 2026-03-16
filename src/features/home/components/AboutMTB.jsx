@@ -5,7 +5,8 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import PublicIcon from '@mui/icons-material/Public';
 import { motion } from 'framer-motion';
-import mtbPhoto from '../assets/MTB2.jpg';
+import { CONTACT_CONFIG } from '../../../config.js';
+import mtbPhoto from '../../../assets/MTB2.jpg';
 
 // Paleta de marca MTB: negro + verde lima del logo
 const BRAND_GREEN = '#00FF00';

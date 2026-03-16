@@ -2,7 +2,7 @@ import { Fab, Tooltip, Badge } from '@mui/material';
 import { WhatsApp } from '@mui/icons-material';
 import { useState } from 'react';
 
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../config.js';
 
 const WhatsAppButton = ({ packageName }) => {
   const [hover, setHover] = useState(false);

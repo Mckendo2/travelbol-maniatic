@@ -15,7 +15,7 @@ import {
   CalendarToday, Star, ArrowBack, Share, Favorite,
   FavoriteBorder, WhatsApp
 } from '@mui/icons-material';
-import { paquetes } from '../data/paquetes';
+import { paquetes } from '../../../data/paquetes.js';
 
 const StyledTab = styled(Tab)(({ theme }) => ({
   textTransform: 'none',
@@ -26,7 +26,7 @@ const StyledTab = styled(Tab)(({ theme }) => ({
   },
 }));
 
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../../config.js';
 
 const PaqueteDetalle = () => {
   const { id } = useParams();

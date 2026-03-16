@@ -11,8 +11,8 @@ import SearchIcon from '@mui/icons-material/Search';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import CloseIcon from '@mui/icons-material/Close';
 import SortIcon from '@mui/icons-material/Sort';
-import PaqueteCard from '../components/PaqueteCard';
-import { paquetes } from '../data/paquetes';
+import PaqueteCard from '../components/PaqueteCard.jsx';
+import { paquetes } from '../../../data/paquetes.js';
 
 // Ampliamos la base de datos de paquetes para tener más opciones
 const todosLosPaquetes = [

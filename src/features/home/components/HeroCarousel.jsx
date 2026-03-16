@@ -8,9 +8,10 @@ import LocalMallIcon from '@mui/icons-material/LocalMall';
 import { useNavigate } from 'react-router-dom';
 
 // Importación de imágenes locales
-import deathRoadImage from '../assets/death-road-Bolivia-3.jpg';
-import pampasImage from '../assets/pampas.jpg';
-import salarUyuniImage from '../assets/salar_uyuni.jpg';
+import deathRoadImage from '../../../assets/death-road-Bolivia-3.jpg';
+import pampasImage from '../../../assets/pampas.jpg';
+import salarUyuniImage from '../../../assets/salar_uyuni.jpg';
+import { CONTACT_CONFIG } from '../../../config.js';
 
 const BRAND_GREEN = '#00FF00';
 const BRAND_GREEN_DARK = '#00CC00';

@@ -11,7 +11,7 @@ const BRAND_GREEN = '#00FF00';
 const BRAND_GREEN_DARK = '#00CC00';
 const BRAND_BLACK = '#0A0A0A';
 
-import { CONTACT_CONFIG } from '../config';
+import { CONTACT_CONFIG } from '../../../config.js';
 
 /* Colores por categoría */
 const categoryColor = {

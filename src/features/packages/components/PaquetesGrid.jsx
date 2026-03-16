@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Container, Typography, Grid, Box, Button } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import PaqueteCard from './PaqueteCard';
-import { paquetes, categorias } from '../data/paquetes';
+import { paquetes, categorias } from '../../../data/paquetes';
 import { motion, AnimatePresence } from 'framer-motion';
 import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff';
 

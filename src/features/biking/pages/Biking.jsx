@@ -8,12 +8,12 @@ import SecurityIcon from '@mui/icons-material/Security';
 import PedalBikeIcon from '@mui/icons-material/PedalBike';
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import BikeCatalog from '../components/BikeCatalog';
+import BikeCatalog from '../components/BikeCatalog.jsx';
 
 // Imágenes locales (reutilizando las existentes)
-import deathRoadImg from '../assets/death-road-Bolivia-3.jpg';
-import mtbImg from '../assets/mtb.jpg';
-import rutaMuerteMapImg from '../assets/RUTA DE LA MUERTE.png';
+import deathRoadImg from '../../../assets/death-road-Bolivia-3.jpg';
+import mtbImg from '../../../assets/mtb.jpg';
+import rutaMuerteMapImg from '../../../assets/RUTA DE LA MUERTE.png';
 
 // Colores de la marca
 const BRAND_GREEN = '#00FF00';
@@ -234,7 +234,7 @@ const Biking = () => {
 
             <Button
               variant="outlined"
-              href="/paquete/1" // Asumiendo que el ID 1 es Camino de la Muerte, ajustaremos si es necesario
+              href="/paquete/12" // Asumiendo que el ID 1 es Camino de la Muerte, ajustaremos si es necesario
               sx={{
                 borderColor: BRAND_GREEN,
                 color: BRAND_GREEN,
