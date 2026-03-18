@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { 
-  Container, Typography, Grid, Box, TextField, 
+import {
+  Container, Typography, Grid, Box, TextField,
   FormControl, InputLabel, Select, MenuItem,
   Slider, Chip, Button, Pagination, Paper,
   InputAdornment, Drawer, IconButton, useTheme,
@@ -14,112 +14,37 @@ import SortIcon from '@mui/icons-material/Sort';
 import PaqueteCard from '../components/PaqueteCard.jsx';
 import { paquetes } from '../../../data/paquetes.js';
 
-// Ampliamos la base de datos de paquetes para tener más opciones
-const todosLosPaquetes = [
-  ...paquetes,
-  {
-    id: 5,
-    nombre: "Machu Picchu Mágico",
-    destino: "Cusco, Perú",
-    duracion: "4 días / 3 noches",
-    precio: 799,
-    imagen: "https://images.unsplash.com/photo-1526392060635-9d6019884377?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Descubre la ciudadela inca más famosa del mundo.",
-    categoria: "Cultural",
-    rating: 4.8
-  },
-  {
-    id: 6,
-    nombre: "Desierto de Atacama",
-    destino: "San Pedro de Atacama, Chile",
-    duracion: "3 días / 2 noches",
-    precio: 599,
-    imagen: "https://images.unsplash.com/photo-1589307004173-3c952e795b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Vive la experiencia del desierto más árido del mundo.",
-    categoria: "Aventura",
-    rating: 4.6
-  },
-  {
-    id: 7,
-    nombre: "Glaciares Patagónicos",
-    destino: "El Calafate, Argentina",
-    duracion: "5 días / 4 noches",
-    precio: 1099,
-    imagen: "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Navega entre glaciares milenarios en la Patagonia.",
-    categoria: "Naturaleza",
-    rating: 4.9
-  },
-  {
-    id: 8,
-    nombre: "Isla de Pascua Misteriosa",
-    destino: "Isla de Pascua, Chile",
-    duracion: "4 días / 3 noches",
-    precio: 1299,
-    imagen: "https://images.unsplash.com/photo-1655388016172-1e24b9e45ce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Conoce los enigmáticos moáis en una isla paradisíaca.",
-    categoria: "Cultural",
-    rating: 4.7
-  },
-  {
-    id: 9,
-    nombre: "Cataratas del Iguazú",
-    destino: "Puerto Iguazú, Argentina",
-    duracion: "3 días / 2 noches",
-    precio: 699,
-    imagen: "https://images.unsplash.com/photo-1625749609849-1080f7395edb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Una de las 7 maravillas naturales del mundo.",
-    categoria: "Naturaleza",
-    rating: 4.8
-  },
-  {
-    id: 10,
-    nombre: "Cartagena de Indias",
-    destino: "Cartagena, Colombia",
-    duracion: "4 días / 3 noches",
-    precio: 849,
-    imagen: "https://images.unsplash.com/photo-1583321500900-82807e458f3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-    descripcion: "Ciudad amurallada, historia y playas caribeñas.",
-    categoria: "Cultural",
-    rating: 4.5
-  }
-];
-
 const Paquetes = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  
+
   // Estados para filtros
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('todos');
   const [sortBy, setSortBy] = useState('recomendado');
   const [priceRange, setPriceRange] = useState([0, 2000]);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8;
+  const itemsPerPage = 8; // Mantienes tu paginación original
 
   // Categorías únicas
-  const categorias = ['todos', ...new Set(todosLosPaquetes.map(p => p.categoria))];
+  const categorias = ['todos', ...new Set(paquetes.map(p => p.categoria))];
 
   // Filtrar paquetes
-  const paquetesFiltrados = todosLosPaquetes.filter(paquete => {
-    // Filtro por búsqueda
+  const paquetesFiltrados = paquetes.filter(paquete => {
     const matchesSearch = paquete.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         paquete.destino.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         paquete.descripcion.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    // Filtro por categoría
+      paquete.destino.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      paquete.descripcion.toLowerCase().includes(searchTerm.toLowerCase());
+
     const matchesCategory = selectedCategory === 'todos' || paquete.categoria === selectedCategory;
-    
-    // Filtro por precio
     const matchesPrice = paquete.precio >= priceRange[0] && paquete.precio <= priceRange[1];
-    
+
     return matchesSearch && matchesCategory && matchesPrice;
   });
 
   // Ordenar paquetes
   const paquetesOrdenados = [...paquetesFiltrados].sort((a, b) => {
-    switch(sortBy) {
+    switch (sortBy) {
       case 'precio-asc':
         return a.precio - b.precio;
       case 'precio-desc':
@@ -138,9 +63,6 @@ const Paquetes = () => {
     currentPage * itemsPerPage
   );
 
-  // No definir sub-componentes funcionales dentro del componente principal para evitar pérdida de foco reconstruyendo el DOM
-  // Filtros ahora se renderizan directamente o mediante una función de retorno de JSX.
-  
   const renderFiltros = () => (
     <Box sx={{ p: isMobile ? 2 : 0 }}>
       {isMobile && (
@@ -181,7 +103,7 @@ const Paquetes = () => {
             onClick={() => setSelectedCategory(cat)}
             color={selectedCategory === cat ? 'primary' : 'default'}
             variant={selectedCategory === cat ? 'filled' : 'outlined'}
-            sx={{ 
+            sx={{
               textTransform: 'capitalize',
               '&:hover': { transform: 'scale(1.05)' },
               transition: 'transform 0.2s'
@@ -212,9 +134,9 @@ const Paquetes = () => {
       </FormControl>
 
       {/* Botón limpiar filtros */}
-      <Button 
-        fullWidth 
-        variant="outlined" 
+      <Button
+        fullWidth
+        variant="outlined"
         onClick={() => {
           setSearchTerm('');
           setSelectedCategory('todos');
@@ -228,8 +150,8 @@ const Paquetes = () => {
   );
 
   return (
-    <Box sx={{ 
-      py: { xs: 4, md: 6 }, 
+    <Box sx={{
+      py: { xs: 4, md: 6 },
       backgroundColor: '#F8FAFC',
       minHeight: '100vh'
     }}>
@@ -299,14 +221,28 @@ const Paquetes = () => {
               </Typography>
             </Box>
 
-            {/* Grid de tarjetas */}
-            <Grid container spacing={2}>
+            {/* CAMBIO IMPORTANTE: CSS Grid en lugar de Grid de MUI */}
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: '1.5rem',
+                marginBottom: '1.5rem'
+              }}
+            >
               {paquetesPaginados.map((paquete, index) => (
-                <Grid item xs={6} sm={4} lg={4} key={paquete.id} sx={{ display: 'flex' }}>
+                <Box
+                  key={paquete.id}
+                  sx={{
+                    height: '100%',
+                    width: '100%',
+                    display: 'flex'
+                  }}
+                >
                   <PaqueteCard paquete={paquete} index={index} />
-                </Grid>
+                </Box>
               ))}
-            </Grid>
+            </Box>
 
             {/* Mensaje si no hay resultados */}
             {paquetesPaginados.length === 0 && (
@@ -314,8 +250,8 @@ const Paquetes = () => {
                 <Typography variant="h5" color="text.secondary" gutterBottom>
                   No encontramos paquetes con esos filtros
                 </Typography>
-                <Button 
-                  variant="contained" 
+                <Button
+                  variant="contained"
                   color="primary"
                   onClick={() => {
                     setSearchTerm('');
@@ -329,11 +265,11 @@ const Paquetes = () => {
               </Box>
             )}
 
-            {/* Paginación */}
+            {/* Paginación - se mantiene igual */}
             {totalPages > 1 && (
               <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-                <Pagination 
-                  count={totalPages} 
+                <Pagination
+                  count={totalPages}
                   page={currentPage}
                   onChange={(e, page) => setCurrentPage(page)}
                   color="primary"

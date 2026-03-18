@@ -3,7 +3,6 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import StarIcon from '@mui/icons-material/Star';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -39,11 +38,12 @@ const PaqueteCard = ({ paquete, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
       viewport={{ once: true, margin: '-40px' }}
-      style={{ height: '100%' }}
+      style={{ height: '100%', width: '100%' }}
     >
       <Box
         sx={{
           height: '100%',
+          width: '100%',
           display: 'flex',
           flexDirection: 'column',
           borderRadius: '18px',
@@ -52,6 +52,7 @@ const PaqueteCard = ({ paquete, index }) => {
           border: '1px solid rgba(255,255,255,0.08)',
           transition: 'all 0.35s ease',
           cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
           '&:hover': {
             border: `1px solid ${BRAND_GREEN}66`,
             boxShadow: `0 0 40px ${BRAND_GREEN}22, 0 20px 50px rgba(0,0,0,0.6)`,
@@ -62,8 +63,13 @@ const PaqueteCard = ({ paquete, index }) => {
           },
         }}
       >
-        {/* ── Imagen ── */}
-        <Box sx={{ position: 'relative', overflow: 'hidden', height: '160px', flexShrink: 0 }}>
+        {/* Imagen con altura fija */}
+        <Box sx={{
+          position: 'relative',
+          overflow: 'hidden',
+          height: '180px',  // Altura fija
+          flexShrink: 0
+        }}>
           <Box
             className="card-img"
             component="img"
@@ -123,20 +129,25 @@ const PaqueteCard = ({ paquete, index }) => {
               }}
             />
           )}
-
         </Box>
 
-        {/* ── Contenido ── */}
-        <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', p: '12px' }}>
-          {/* Título */}
+        {/* Contenido con altura fija y flexbox para distribución uniforme */}
+        <Box sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          p: '16px',
+          flex: 1,  // Toma el espacio restante
+          minHeight: '220px',  // Altura mínima fija
+        }}>
+          {/* Título - altura fija para 2 líneas */}
           <Typography
             sx={{
               color: '#FFFFFF',
               fontWeight: 700,
-              fontSize: '0.92rem',
-              lineHeight: 1.25,
-              mb: 0.8,
-              minHeight: '2.4rem',
+              fontSize: '1rem',
+              lineHeight: 1.3,
+              mb: 1,
+              height: '2.6rem',  // Altura fija para 2 líneas
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
@@ -146,52 +157,63 @@ const PaqueteCard = ({ paquete, index }) => {
             {paquete.nombre}
           </Typography>
 
-          {/* Ubicación + duración */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', mb: 1 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <LocationOnIcon sx={{ fontSize: '0.85rem', color: catColor }} />
-              <Typography sx={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.75rem' }}>
+          {/* Ubicación y duración */}
+          <Box sx={{ mb: 1.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px', mb: 0.5 }}>
+              <LocationOnIcon sx={{ fontSize: '0.9rem', color: catColor }} />
+              <Typography sx={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.8rem' }}>
                 {paquete.destino}
               </Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <AccessTimeIcon sx={{ fontSize: '0.85rem', color: BRAND_GREEN_DARK }} />
-              <Typography sx={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.75rem' }}>
+              <AccessTimeIcon sx={{ fontSize: '0.9rem', color: BRAND_GREEN_DARK }} />
+              <Typography sx={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.8rem' }}>
                 {paquete.duracion}
               </Typography>
             </Box>
           </Box>
 
-          {/* Descripción */}
+          {/* Descripción - altura fija para 2 líneas */}
           <Typography
             sx={{
               color: 'rgba(255,255,255,0.45)',
-              fontSize: '0.72rem',
+              fontSize: '0.8rem',
               lineHeight: 1.5,
-              mb: 1.2,
+              mb: 1.5,
+              height: '2.4rem',  // Altura fija para 2 líneas
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
-              flexGrow: 1,
             }}
           >
             {paquete.descripcion}
           </Typography>
 
           {/* Rating */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px', mb: 1.5 }}>
-            <StarIcon sx={{ fontSize: '0.8rem', color: '#FBBF24' }} />
-            <Typography sx={{ color: '#FBBF24', fontWeight: 700, fontSize: '0.78rem' }}>
-              {paquete.calificacion}
+          <Box sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px',
+            mb: 2,
+            height: '24px'  // Altura fija
+          }}>
+            <StarIcon sx={{ fontSize: '0.9rem', color: '#FBBF24' }} />
+            <Typography sx={{ color: '#FBBF24', fontWeight: 700, fontSize: '0.85rem' }}>
+              {paquete.calificacion || '4.5'}
             </Typography>
-            <Typography sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.7rem' }}>
-              ({paquete.resenas})
+            <Typography sx={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.75rem' }}>
+              ({paquete.resenas || '128'})
             </Typography>
           </Box>
 
-          {/* Botones */}
-          <Box sx={{ display: 'flex', gap: '8px' }}>
+          {/* Botones - siempre al fondo */}
+          <Box sx={{
+            display: 'flex',
+            gap: '8px',
+            marginTop: 'auto',  // Empuja los botones hacia abajo
+            height: '40px'  // Altura fija
+          }}>
             <Button
               onClick={handleVerDetalles}
               sx={{
@@ -199,13 +221,10 @@ const PaqueteCard = ({ paquete, index }) => {
                 color: '#FFFFFF',
                 border: '1px solid rgba(255,255,255,0.2)',
                 borderRadius: '8px',
-                fontSize: '0.7rem',
+                fontSize: '0.75rem',
                 py: '6px',
-                px: 1,
-                minWidth: 0,
                 textTransform: 'none',
                 fontWeight: 600,
-                transition: 'all 0.25s ease',
                 '&:hover': {
                   border: `1px solid ${BRAND_GREEN}`,
                   color: BRAND_GREEN,
@@ -217,19 +236,16 @@ const PaqueteCard = ({ paquete, index }) => {
             </Button>
             <Button
               onClick={handleWhatsApp}
-              startIcon={<WhatsAppIcon sx={{ fontSize: '0.85rem !important' }} />}
+              startIcon={<WhatsAppIcon sx={{ fontSize: '0.9rem !important' }} />}
               sx={{
                 flex: 1.2,
                 background: `linear-gradient(135deg, ${BRAND_GREEN}, ${BRAND_GREEN_DARK})`,
                 color: BRAND_BLACK,
                 borderRadius: '8px',
-                fontSize: '0.7rem',
+                fontSize: '0.75rem',
                 py: '6px',
-                px: 1,
-                minWidth: 0,
                 textTransform: 'none',
                 fontWeight: 700,
-                transition: 'all 0.25s ease',
                 '&:hover': {
                   background: BRAND_GREEN,
                   boxShadow: `0 0 20px ${BRAND_GREEN}55`,

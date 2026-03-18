@@ -1,11 +1,28 @@
-import { useState, useEffect } from 'react';
-import { 
-  AppBar, Toolbar, Typography, Button, IconButton, 
-  Drawer, List, ListItem, ListItemText, Box, Container
+import { useEffect, useState } from 'react';
+import {
+  AppBar,
+  Toolbar,
+  Button,
+  IconButton,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  Box,
+  Container,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import logoImg from '../../assets/logo.png';
+import LanguageSwitcher from './LanguageSwitcher';
+
+const menuItems = [
+  { text: 'Inicio', path: '/' },
+  { text: 'Paquetes', path: '/paquetes' },
+  { text: 'Biking', path: '/biking' },
+  { text: 'Nosotros', path: '/#nosotros' },
+  { text: 'Contacto', path: '/#contacto' },
+];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,25 +30,17 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Detectar scroll para cambiar estilo de la barra
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-const menuItems = [
-    { text: 'Inicio', path: '/' },
-    { text: 'Paquetes', path: '/paquetes' },
-    { text: 'Biking', path: '/biking' },
-    { text: 'Nosotros', path: '/#nosotros' },
-    { text: 'Contacto', path: '/#contacto' }
-  ];
-
   const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
+    setMobileOpen((previousOpen) => !previousOpen);
   };
 
   const handleNavigation = (path) => {
@@ -44,6 +53,7 @@ const menuItems = [
       }
     } else if (path.startsWith('/#')) {
       const id = path.substring(2);
+
       if (location.pathname === '/') {
         const element = document.getElementById(id);
         if (element) {
@@ -62,38 +72,37 @@ const menuItems = [
       navigate(path);
       window.scrollTo(0, 0);
     }
+
     setMobileOpen(false);
   };
 
-  // Menú para móvil (Drawer)
   const drawer = (
     <Box sx={{ textAlign: 'center', pt: 2 }}>
-      {/* Logo en móvil */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
         <img src={logoImg} alt="MTB Logo" style={{ height: 70, marginRight: 8, objectFit: 'contain' }} />
       </Box>
-      
+
       <List>
         {menuItems.map((item) => (
-          <ListItem 
-            button 
-            key={item.text} 
+          <ListItem
+            button
+            key={item.text}
             onClick={() => handleNavigation(item.path)}
             sx={{
               backgroundColor: location.pathname === item.path ? 'rgba(14, 165, 233, 0.1)' : 'transparent',
               borderLeft: location.pathname === item.path ? '4px solid #0EA5E9' : 'none',
               '&:hover': {
                 backgroundColor: 'rgba(14, 165, 233, 0.05)',
-              }
+              },
             }}
           >
-            <ListItemText 
-              primary={item.text} 
+            <ListItemText
+              primary={item.text}
               primaryTypographyProps={{
-                sx: { 
+                sx: {
                   fontWeight: location.pathname === item.path ? 600 : 400,
-                  color: location.pathname === item.path ? '#0EA5E9' : '#1E293B'
-                }
+                  color: location.pathname === item.path ? '#0EA5E9' : '#1E293B',
+                },
               }}
             />
           </ListItem>
@@ -104,95 +113,94 @@ const menuItems = [
 
   return (
     <>
-      <AppBar 
-        position="fixed" 
+      <AppBar
+        position="fixed"
         elevation={scrolled ? 2 : 0}
         sx={{
-          top: 36, // Dejar espacio para el TopBar
+          top: 36,
           backgroundColor: scrolled ? 'rgba(255,255,255,0.92)' : 'transparent',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',
           color: scrolled ? '#1E293B' : 'white',
           transition: 'all 0.3s ease-in-out',
-          boxShadow: scrolled ? '0 2px 8px rgba(0,0,0,0.1)' : 'none'
+          boxShadow: scrolled ? '0 2px 8px rgba(0,0,0,0.1)' : 'none',
         }}
       >
         <Container maxWidth="lg">
           <Toolbar sx={{ justifyContent: 'space-between', py: 1 }}>
-            {/* Logo - clickeable para ir al inicio */}
-            <Box 
-              sx={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                cursor: 'pointer' 
-              }} 
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                cursor: 'pointer',
+              }}
               onClick={() => handleNavigation('/')}
             >
-              <img 
-                src={logoImg} 
-                alt="MTB Logo" 
-                style={{ 
-                  height: 100, 
+              <img
+                src={logoImg}
+                alt="MTB Logo"
+                style={{
+                  height: 100,
                   objectFit: 'contain',
-                  filter: scrolled ? 'none' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
-                }} 
+                  filter: scrolled ? 'none' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
+                }}
               />
             </Box>
 
-            {/* Menú Desktop */}
-            <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
-              {menuItems.map((item) => {
-                const isHome = location.pathname === '/';
-                const isHash = item.path.startsWith('/#');
-                // Lógica para determinar si el botón está activo
-                const isActive = isHash 
-                  ? false // No subrayamos los hash links por defecto para evitar que todos salgan activos
-                  : (isHome && item.path === '/') || (!isHome && location.pathname === item.path);
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
+                {menuItems.map((item) => {
+                  const isHome = location.pathname === '/';
+                  const isHash = item.path.startsWith('/#');
+                  const isActive = isHash
+                    ? false
+                    : (isHome && item.path === '/') || (!isHome && location.pathname === item.path);
 
-                return (
-                  <Button
-                    key={item.text}
-                    color="inherit"
-                    onClick={() => handleNavigation(item.path)}
-                    sx={{
-                      fontWeight: isActive ? 600 : 400,
-                      borderBottom: isActive ? '2px solid' : 'none',
-                      borderBottomColor: scrolled ? '#0EA5E9' : 'white',
-                      borderRadius: 0,
-                      px: 2,
-                      py: 1,
-                      '&:hover': {
-                        backgroundColor: 'transparent',
-                        color: scrolled ? '#0EA5E9' : 'white',
-                        borderBottom: '2px solid',
-                        borderBottomColor: scrolled ? '#0EA5E9' : 'rgba(255,255,255,0.7)',
-                      }
-                    }}
-                  >
-                    {item.text}
-                  </Button>
-                );
-              })}
+                  return (
+                    <Button
+                      key={item.text}
+                      color="inherit"
+                      onClick={() => handleNavigation(item.path)}
+                      sx={{
+                        fontWeight: isActive ? 600 : 400,
+                        borderBottom: isActive ? '2px solid' : 'none',
+                        borderBottomColor: scrolled ? '#0EA5E9' : 'white',
+                        borderRadius: 0,
+                        px: 2,
+                        py: 1,
+                        '&:hover': {
+                          backgroundColor: 'transparent',
+                          color: scrolled ? '#0EA5E9' : 'white',
+                          borderBottom: '2px solid',
+                          borderBottomColor: scrolled ? '#0EA5E9' : 'rgba(255,255,255,0.7)',
+                        },
+                      }}
+                    >
+                      {item.text}
+                    </Button>
+                  );
+                })}
+              </Box>
+
+              <LanguageSwitcher scrolled={scrolled} />
+
+              <IconButton
+                color="inherit"
+                aria-label="open drawer"
+                edge="start"
+                onClick={handleDrawerToggle}
+                sx={{
+                  display: { xs: 'inline-flex', md: 'none' },
+                  color: scrolled ? '#1E293B' : 'white',
+                }}
+              >
+                <MenuIcon />
+              </IconButton>
             </Box>
-
-            {/* Botón menú hamburguesa (móvil) */}
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              onClick={handleDrawerToggle}
-              sx={{ 
-                display: { md: 'none' },
-                color: scrolled ? '#1E293B' : 'white'
-              }}
-            >
-              <MenuIcon />
-            </IconButton>
           </Toolbar>
         </Container>
       </AppBar>
 
-      {/* Drawer para móvil */}
       <Drawer
         variant="temporary"
         anchor="right"
@@ -201,21 +209,19 @@ const menuItems = [
         ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: 'block', md: 'none' },
-          '& .MuiDrawer-paper': { 
-            boxSizing: 'border-box', 
+          '& .MuiDrawer-paper': {
+            boxSizing: 'border-box',
             width: 280,
-            backgroundColor: 'white'
+            backgroundColor: 'white',
           },
         }}
       >
         {drawer}
       </Drawer>
 
-      {/* Espaciador para compensar la AppBar fija - Solo en páginas internas sin Hero oscuro */}
       {(location.pathname !== '/' && location.pathname !== '/biking') && <Box sx={{ height: 100 }} />}
     </>
   );
 };
 
 export default Navbar;
- Navbar;

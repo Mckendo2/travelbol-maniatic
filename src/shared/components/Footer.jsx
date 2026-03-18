@@ -1,5 +1,5 @@
 import { Box, Container, Grid, Typography, IconButton } from '@mui/material';
-import { Facebook, Instagram } from '@mui/icons-material';
+import { Facebook, Instagram, LocationOn, Phone, Email, AccessTime } from '@mui/icons-material';
 import { CONTACT_CONFIG } from '../../config.js';
 
 const BRAND_GREEN = '#00FF00';
@@ -136,19 +136,19 @@ const Footer = () => {
             </Typography>
             <Box sx={{ color: 'rgba(255,255,255,0.6)', display: 'flex', flexDirection: 'column', gap: 2.5 }}>
               <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ color: BRAND_GREEN }}>📍</Box>
+                <LocationOn sx={{ color: BRAND_GREEN, fontSize: '1.2rem' }} />
                 Linares 972, La Paz, Bolivia
               </Typography>
               <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ color: BRAND_GREEN }}>📞</Box>
+                <Phone sx={{ color: BRAND_GREEN, fontSize: '1.2rem' }} />
                 +591 72095243 / +591 68181644
               </Typography>
               <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ color: BRAND_GREEN }}>✉️</Box>
+                <Email sx={{ color: BRAND_GREEN, fontSize: '1.2rem' }} />
                 maniatic.travelbol@gmail.com
               </Typography>
               <Typography variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <Box sx={{ color: BRAND_GREEN }}>🕒</Box>
+                <AccessTime sx={{ color: BRAND_GREEN, fontSize: '1.2rem' }} />
                 Lun-Sáb: 09:00 - 19:30
               </Typography>
             </Box>

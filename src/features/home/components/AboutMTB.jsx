@@ -15,12 +15,16 @@ const BRAND_BLACK = '#0A0A0A';
 const BRAND_GRAY  = '#1A1A1A';
 const TEXT_MUTED  = '#555555';
 
-const AboutContainer = styled(Box)({
+const AboutContainer = styled(Box)(({ theme }) => ({
   backgroundColor: '#F5F5F5',
   paddingTop: '100px',
   paddingBottom: '80px',
   position: 'relative',
   overflow: 'hidden',
+  [theme.breakpoints.down('md')]: {
+    paddingTop: '60px',
+    paddingBottom: '60px',
+  },
   '&::before': {
     content: '""',
     position: 'absolute',
@@ -30,7 +34,7 @@ const AboutContainer = styled(Box)({
     height: '4px',
     background: `linear-gradient(90deg, ${BRAND_GREEN} 0%, ${BRAND_BLACK} 50%, ${BRAND_GREEN} 100%)`,
   },
-});
+}));
 
 const ImageWrapper = styled(Box)({
   position: 'relative',
@@ -74,13 +78,16 @@ const BadgeBox = styled(Box)({
   zIndex: 2,
 });
 
-const DecorativeLine = styled(Box)({
+const DecorativeLine = styled(Box)(({ theme }) => ({
   width: '80px',
   height: '3px',
   background: `linear-gradient(90deg, ${BRAND_GREEN}, ${BRAND_BLACK})`,
   margin: '20px 0',
   borderRadius: '2px',
-});
+  [theme.breakpoints.down('md')]: {
+    margin: '20px auto',
+  },
+}));
 
 const ValueCard = styled(Paper)(() => ({
   padding: '1rem',
@@ -163,10 +170,11 @@ const AboutMTB = () => {
               variant="h2"
               sx={{
                 color: BRAND_BLACK,
-                fontSize: '2.4rem',
+                fontSize: { xs: '2rem', md: '2.4rem' },
                 fontWeight: 700,
                 letterSpacing: '1px',
                 mb: 1,
+                textAlign: { xs: 'center', md: 'left' }
               }}
             >
               Sobre{' '}
@@ -184,7 +192,13 @@ const AboutMTB = () => {
 
             <Typography
               variant="body1"
-              sx={{ fontSize: '1.05rem', mb: '1.2rem', color: BRAND_GRAY, lineHeight: 1.8 }}
+              sx={{ 
+                fontSize: '1.05rem', 
+                mb: '1.2rem', 
+                color: BRAND_GRAY, 
+                lineHeight: 1.8,
+                textAlign: { xs: 'center', md: 'left' }
+              }}
             >
               Somos una agencia de viajes{' '}
               <span style={{ color: BRAND_GREEN_DARK, fontWeight: 700 }}>con actitud</span>,
@@ -194,7 +208,13 @@ const AboutMTB = () => {
 
             <Typography
               variant="body1"
-              sx={{ fontSize: '0.95rem', mb: '1.8rem', color: TEXT_MUTED, lineHeight: 1.8 }}
+              sx={{ 
+                fontSize: '0.95rem', 
+                mb: '1.8rem', 
+                color: TEXT_MUTED, 
+                lineHeight: 1.8,
+                textAlign: { xs: 'center', md: 'left' }
+              }}
             >
               Con más de una década de experiencia, nos especializamos en diseñar viajes a medida
               que combinan aventura, cultura y relax en los destinos más impresionantes de
@@ -202,17 +222,24 @@ const AboutMTB = () => {
             </Typography>
 
             {/* Cards de Valores */}
-            <Grid container spacing={1.5} sx={{ mb: 3 }}>
+            <Grid 
+              container 
+              spacing={1.5} 
+              sx={{ 
+                mb: 3,
+                justifyContent: { xs: 'center', md: 'flex-start' }
+              }}
+            >
               {values.map((item, index) => (
-                <Grid item xs={6} key={index}>
-                  <ValueCard elevation={0}>
+                <Grid item xs={6} key={index} sx={{ display: 'flex' }}>
+                  <ValueCard elevation={0} sx={{ display: 'flex', flexDirection: 'column', width: '100%', flexGrow: 1 }}>
                     <Box sx={{ color: BRAND_GREEN_DARK, mb: 0.5 }}>{item.icon}</Box>
                     <Typography
                       variant="h6"
                       sx={{
                         color: BRAND_BLACK,
                         margin: 0,
-                        fontSize: '0.82rem',
+                        fontSize: { xs: '0.75rem', md: '0.82rem' },
                         fontWeight: 700,
                         letterSpacing: '1px',
                       }}
@@ -231,9 +258,17 @@ const AboutMTB = () => {
             </Grid>
 
             {/* Estadísticas */}
-            <Grid container spacing={2} sx={{ pt: 2, borderTop: `2px solid ${BRAND_GREEN}55` }}>
+            <Grid 
+              container 
+              spacing={2} 
+              sx={{ 
+                pt: 2, 
+                borderTop: `2px solid ${BRAND_GREEN}55`,
+                justifyContent: { xs: 'center', md: 'flex-start' }
+              }}
+            >
               {stats.map((stat, index) => (
-                <Grid item xs={4} key={index}>
+                <Grid item xs={4} sm={3} md={4} key={index}>
                   <StatBox>
                     <StatNumber>{stat.number}</StatNumber>
                     <Typography sx={{ color: TEXT_MUTED, fontSize: '0.85rem' }}>
