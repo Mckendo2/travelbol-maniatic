@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Box, Container, Typography, Grid, Card, CardMedia, CardContent,
-  Button, Dialog, DialogContent, DialogTitle, IconButton, Stack, Divider, Chip
+  Button, Dialog, DialogContent, IconButton, Stack, Divider, Chip
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import SettingsIcon from '@mui/icons-material/Settings'; // Para especificaciones
-
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import konaentorage from '../../../assets/kona-entorage.png';
 // Colores de la marca (importados o definidos localmente para asegurar consistencia)
 const BRAND_GREEN = '#00FF00';
 const BRAND_GREEN_DARK = '#00CC00';
@@ -56,7 +56,7 @@ const bikes = [
     category: 'Freeride / Downhill',
     shortDescription: 'Leyenda absoluta del Freeride extremo y el Downhill (Descenso).',
     fullDescription: 'Es una leyenda absoluta del Freeride extremo y el Downhill (Descenso). El nombre "Stinky" es famosísimo en el mundo del ciclismo. Esta bicicleta no está hecha para subir pedaleando; está diseñada para que te lleven a la cima de la montaña y bajar a toda velocidad absorbiendo rocas gigantes, cortados y saltos masivos.',
-    image: 'https://ep1.pinkbike.org/p4pb3229400/p4pb3229400.jpg',
+    image: konaentorage,
     gallery: [],
     specs: {
       type: 'Mountain Bike / Downhill',
@@ -73,16 +73,84 @@ const bikes = [
 const BikeCatalog = () => {
   const [openModal, setOpenModal] = useState(false);
   const [selectedBike, setSelectedBike] = useState(null);
+  const [openImageViewer, setOpenImageViewer] = useState(false);
+  const [imageZoomed, setImageZoomed] = useState(false);
+  const mainImageRef = useRef(null);
+  const lensRef = useRef(null);
 
   const handleOpen = (bike) => {
     setSelectedBike(bike);
     setOpenModal(true);
   };
 
+  const handleOpenImageViewer = (bike) => {
+    setSelectedBike(bike);
+    setImageZoomed(false);
+    setOpenImageViewer(true);
+
+    if (mainImageRef.current) {
+      mainImageRef.current.style.transform = 'scale(1)';
+      mainImageRef.current.style.transformOrigin = '50% 50%';
+    }
+  };
+
   const handleClose = () => {
     setOpenModal(false);
     // Pequeño retardo para limpiar la bici y que la animación de cierre se vea fluida
     setTimeout(() => setSelectedBike(null), 300);
+  };
+
+  const handleCloseImageViewer = () => {
+    setOpenImageViewer(false);
+    setImageZoomed(false);
+
+    if (mainImageRef.current) {
+      mainImageRef.current.style.transform = 'scale(1)';
+      mainImageRef.current.style.transformOrigin = '50% 50%';
+    }
+  };
+
+  const handleToggleImageZoom = () => {
+    setImageZoomed((current) => {
+      const next = !current;
+
+      if (mainImageRef.current) {
+        mainImageRef.current.style.transform = next ? 'scale(2.1)' : 'scale(1)';
+      }
+
+      return next;
+    });
+  };
+
+  const handleMagnifierMove = (event) => {
+    if (!lensRef.current) {
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+    const safeX = Math.min(100, Math.max(0, x));
+    const safeY = Math.min(100, Math.max(0, y));
+
+    lensRef.current.style.left = `calc(${safeX}% - 80px)`;
+    lensRef.current.style.top = `calc(${safeY}% - 80px)`;
+
+    if (mainImageRef.current) {
+      mainImageRef.current.style.transformOrigin = `${safeX}% ${safeY}%`;
+    }
+  };
+
+  const handleMagnifierEnter = () => {
+    if (lensRef.current) {
+      lensRef.current.style.opacity = '1';
+    }
+  };
+
+  const handleMagnifierLeave = () => {
+    if (lensRef.current) {
+      lensRef.current.style.opacity = '0';
+    }
   };
 
   return (
@@ -124,7 +192,13 @@ const BikeCatalog = () => {
                   transition: 'all 0.3s ease'
                 }}
               >
-                <Box sx={{ position: 'relative', overflow: 'hidden', height: { xs: 280, md: 350 } }}>
+                <Box
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenImageViewer(bike);
+                  }}
+                  sx={{ position: 'relative', overflow: 'hidden', height: { xs: 280, md: 350 } }}
+                >
                   <CardMedia
                     className="bike-image"
                     component="img"
@@ -140,30 +214,10 @@ const BikeCatalog = () => {
                       position: 'absolute',
                       top: 0, left: 0, right: 0, bottom: 0,
                       bgcolor: 'rgba(0,0,0,0.6)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
                       opacity: 0,
                       transition: 'opacity 0.3s ease'
                     }}
-                  >
-                    <Button
-                      variant="outlined"
-                      onClick={(e) => { e.stopPropagation(); handleOpen(bike); }}
-                      sx={{
-                        color: BRAND_GREEN,
-                        borderColor: BRAND_GREEN,
-                        bgcolor: 'rgba(0,0,0,0.4)',
-                        backdropFilter: 'blur(4px)',
-                        px: 4,
-                        py: 1.5,
-                        fontSize: '1.1rem',
-                        '&:hover': { bgcolor: BRAND_GREEN, color: BRAND_BLACK }
-                      }}
-                    >
-                      Ver Detalles
-                    </Button>
-                  </Box>
+                  />
                   <Chip
                     label={bike.category}
                     size="medium"
@@ -180,6 +234,28 @@ const BikeCatalog = () => {
                   <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.7)', lineHeight: 1.6, fontSize: '1.1rem' }}>
                     {bike.shortDescription}
                   </Typography>
+                  <Stack direction="row" spacing={1.2} sx={{ mt: 3 }}>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<VisibilityIcon />}
+                      onClick={(e) => { e.stopPropagation(); handleOpen(bike); }}
+                      sx={{
+                        color: BRAND_GREEN,
+                        borderColor: 'rgba(0,255,0,0.35)',
+                        fontSize: '0.78rem',
+                        px: 1.5,
+                        py: 0.7,
+                        borderRadius: '999px',
+                        '&:hover': {
+                          borderColor: BRAND_GREEN,
+                          bgcolor: 'rgba(0,255,0,0.08)'
+                        }
+                      }}
+                    >
+                      Ver detalles
+                    </Button>
+                  </Stack>
                 </CardContent>
               </Card>
             </Grid>
@@ -205,12 +281,30 @@ const BikeCatalog = () => {
           {selectedBike && (
             <>
               {/* Cabecera del Dialog: Imagen principal */}
-              <Box sx={{ position: 'relative', height: { xs: 250, md: 400 }, overflow: 'hidden' }}>
+              <Box
+                sx={{
+                  position: 'relative',
+                  height: { xs: 280, md: 420 },
+                  overflow: 'hidden',
+                  bgcolor: '#111',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  p: { xs: 2, md: 3 }
+                }}
+              >
                 <CardMedia
                   component="img"
                   image={selectedBike.image}
                   alt={selectedBike.name}
-                  sx={{ height: '100%', objectFit: 'cover' }}
+                  onClick={() => handleOpenImageViewer(selectedBike)}
+                  sx={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    objectPosition: 'center',
+                    cursor: 'zoom-in'
+                  }}
                 />
                 <IconButton
                   aria-label="close"
@@ -307,6 +401,103 @@ const BikeCatalog = () => {
                 </Grid>
               </DialogContent>
             </>
+          )}
+        </Dialog>
+
+        <Dialog
+          open={openImageViewer}
+          onClose={handleCloseImageViewer}
+          maxWidth="lg"
+          fullWidth
+          PaperProps={{
+            sx: {
+              bgcolor: '#101010',
+              borderRadius: '22px',
+              color: 'white',
+              overflow: 'hidden',
+              border: '1px solid rgba(255,255,255,0.08)'
+            }
+          }}
+        >
+          {selectedBike && (
+            <Box sx={{ p: { xs: 2, md: 3 } }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2 }}>
+                <Box>
+                  <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                    {selectedBike.name}
+                  </Typography>
+                  <Typography sx={{ color: 'rgba(255,255,255,0.65)' }}>
+                    La lupa sigue el puntero y cada click alterna entre acercar y alejar
+                  </Typography>
+                </Box>
+                <IconButton
+                  onClick={handleCloseImageViewer}
+                  sx={{
+                    color: 'white',
+                    bgcolor: 'rgba(255,255,255,0.06)',
+                    '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' }
+                  }}
+                >
+                  <CloseIcon />
+                </IconButton>
+              </Box>
+
+              <Box
+                onMouseEnter={handleMagnifierEnter}
+                onMouseLeave={handleMagnifierLeave}
+                onMouseMove={handleMagnifierMove}
+                onClick={handleToggleImageZoom}
+                sx={{
+                  minHeight: { xs: '60vh', md: '78vh' },
+                  borderRadius: '20px',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  background: 'radial-gradient(circle at top, rgba(0,255,0,0.1), rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.01) 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'auto',
+                  p: { xs: 2, md: 4 },
+                  cursor: { xs: 'default', md: 'zoom-in' },
+                  position: 'relative'
+                }}
+              >
+                <Box
+                  ref={mainImageRef}
+                  component="img"
+                  src={selectedBike.image}
+                  alt={selectedBike.name}
+                  sx={{
+                    maxWidth: '100%',
+                    maxHeight: '72vh',
+                    width: 'auto',
+                    height: 'auto',
+                    objectFit: 'contain',
+                    transform: 'scale(1)',
+                    transformOrigin: '50% 50%',
+                    transition: 'transform 0.18s ease-out'
+                  }}
+                />
+                <Box
+                  ref={lensRef}
+                  sx={{
+                    display: { xs: 'none', md: 'block' },
+                    position: 'absolute',
+                    width: 160,
+                    height: 160,
+                    left: 'calc(50% - 80px)',
+                    top: 'calc(50% - 80px)',
+                    borderRadius: '50%',
+                    border: `2px solid ${imageZoomed ? 'rgba(255,255,255,0.9)' : 'rgba(0,255,0,0.7)'}`,
+                    bgcolor: 'rgba(255,255,255,0.06)',
+                    boxShadow: '0 0 0 9999px rgba(0,0,0,0.12)',
+                    pointerEvents: 'none',
+                    backdropFilter: 'blur(1px)',
+                    opacity: 1,
+                    transition: 'opacity 0.15s ease'
+                  }}
+                />
+              </Box>
+            </Box>
           )}
         </Dialog>
       </Container>
